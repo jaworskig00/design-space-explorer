@@ -253,3 +253,13 @@ The link carries a shape, not a result. The label is "Open this shape in the win
 Shapes past the tunnel's training box (about 6% camber and 20% thickness; this space runs to 9% and 24%) are sent as sampled. The tunnel clamps them and names what was asked.
 
 `VITE_WIND_TUNNEL_URL` overrides the base. When it is unset, the deployed Pages URL is used. An empty value hides the link. The builder lives in `src/lib/windTunnel.ts`, not under `src/data/`.
+
+## ADR-013 — Phones get a notice instead of the dashboard
+
+**Status:** accepted
+
+On a phone the parallel-coordinates axis titles overlap, the scatterplot matrix and distributions shrink past reading, and brushing needs a mouse. Links shared on social media are mostly opened on phones, so the first impression there is a broken dashboard.
+
+`src/desktopGate` renders a notice in place of the app on a phone: a blurred screenshot behind a dialog that says why, copies the link for later and points to the repository. The app is not mounted behind it, so `designs.f32` is not fetched. A phone is a phone user agent, or a coarse pointer (or the `mobile` client hint) on a screen whose short side is under 600 CSS px. Tablets pass; the layout holds at 768 px. A narrow desktop window never sees the notice.
+
+"Continue on this phone anyway" mounts the app and is remembered for the session in `sessionStorage`. `?desktop=1` skips the notice outright. A visitor who continues gets the same cramped layout as before; a real phone layout is separate design work. `e2e/desktopGate.spec.ts` pins the behaviour on an emulated phone and tablet.
