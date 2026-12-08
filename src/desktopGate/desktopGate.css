@@ -1,0 +1,162 @@
+.desktop-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow-y: auto;
+  background: var(--bg);
+}
+
+.desktop-gate-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  transform: scale(1.1);
+  filter: blur(28px) brightness(0.5);
+  pointer-events: none;
+  user-select: none;
+}
+
+.desktop-gate-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgb(14 17 22 / 40%);
+}
+
+.desktop-gate-center {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 20px;
+}
+
+.desktop-gate-card {
+  width: 100%;
+  max-width: 448px;
+  padding: 20px;
+  background: rgb(22 27 34 / 85%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.desktop-gate-eyebrow {
+  margin: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--selection);
+}
+
+.desktop-gate-title {
+  margin: 8px 0 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.desktop-gate-title:focus-visible {
+  outline: none;
+}
+
+.desktop-gate-body {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.desktop-gate-body p {
+  margin: 0 0 6px;
+}
+
+.desktop-gate-preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  margin-top: 16px;
+  object-fit: cover;
+  object-position: center 55%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.desktop-gate-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.desktop-gate-primary,
+.desktop-gate-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.desktop-gate-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.desktop-gate-primary:hover {
+  background: #5ee5aa;
+  border-color: #5ee5aa;
+}
+
+.desktop-gate-secondary {
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.desktop-gate-secondary:hover {
+  background: #10151c;
+  border-color: #3d4d63;
+}
+
+.desktop-gate-status {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.desktop-gate-status:empty {
+  margin: 0;
+}
+
+.desktop-gate-url {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--text);
+  user-select: all;
+}
+
+.desktop-gate-continue {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.desktop-gate-continue:hover {
+  color: var(--text);
+}
